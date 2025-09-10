@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .pomodoro {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        width: 300px;
+      }
+      h2 {
+        margin-bottom: 20px;
+      }
+      #time {
+        font-size: 50px;
+        margin-bottom: 20px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #1e90ff;
+        color: white;
+      }
+      button:hover {
+        background-color: #0d6efd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pomodoro">
+      <h2>Pomodoro Timer</h2>
+      <div id="time">25:00</div>
+      <button onclick="startTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <script>
+      let workMinutes = 25;
+      let seconds = 0;
+      let timer;
+      let running = false;
+
+      function updateDisplay() {
+        let min = String(workMinutes).padStart(2, "0");
+        let sec = String(seconds).padStart(2, "0");
+        document.getElementById("time").textContent = `${min}:${sec}`;
+      }
+
+      function startTimer() {
+        if (running) return;
+        running = true;
+        timer = setInterval(() => {
+          if (seconds === 0) {
+            if (workMinutes === 0) {
+              clearInterval(timer);
+              alert("Time's up! Take a break.");
+              running = false;
+              return;
+            } else {
+              workMinutes--;
+              seconds = 59;
+            }
+          } else {
+            seconds--;
+          }
+          updateDisplay();
+        }, 1000);
+      }
+
+      function resetTimer() {
+        clearInterval(timer);
+        workMinutes = 25;
+        seconds = 0;
+        running = false;
+        updateDisplay();
+      }
+    </script>
+  </body>
+</html>
